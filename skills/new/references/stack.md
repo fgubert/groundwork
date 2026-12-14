@@ -25,7 +25,7 @@ Os demais ficam sempre. Confira que o JSON resultante parseia.
 - Gerar dentro do monorepo, em `apps/<peça>`, sem instalar dependências e sem git próprio (flags do `--help` de cada gerador), e ajustar o que ele cria para o workspace pnpm:
   - nome do pacote `@<nome-do-projeto>/<peça>`;
   - remover `.git`, lockfile e `pnpm-workspace.yaml` do app, README, LICENSE e scripts de reset do template. O que o `pnpm-workspace.yaml` do gerador permitia ou negava em `allowBuilds` vai para o `pnpm-workspace.yaml` da raiz (o pnpm bloqueia scripts de build não listados);
-  - remover `CLAUDE.md` e `AGENTS.md` do gerador (conflitam com o `CLAUDE.md` do projeto) e desligar a instalação de agent skills que o gerador oferecer;
+  - remover `.claude/` e `.vscode/` do gerador (o Expo cria os dois dentro do app; a config do Claude Code é só a da raiz) e `CLAUDE.md` e `AGENTS.md` do gerador (conflitam com o `CLAUDE.md` do projeto) e desligar a instalação de agent skills que o gerador oferecer;
   - remover ESLint, oxlint e Prettier (config, dependências, scripts `lint` e `format`), porque o lint é do Biome; remover integrações de terceiros que o gerador liga por padrão (telemetria, observabilidade, deploy do fornecedor);
   - `.gitignore`: o da raiz cobre tudo; o do app só fica se o CLI do gerador o recria (Expo);
   - `typecheck` por app, sem depender de build: o painel e o app geram os próprios tipos (rotas, `*.css`) antes do `tsc`; o comando vem do Context7.
@@ -54,7 +54,7 @@ Os demais ficam sempre. Confira que o JSON resultante parseia.
 - 2 ou 3 ambientes (local, testes, produção), conforme a resposta.
 - Cada ambiente tem banco e segredos próprios.
 - O repo só guarda `.env.example`. Cada app valida as variáveis ao subir (zod) e falha se faltar alguma. Importar a validação no ponto de entrada do app (API: `main`; painel: layout raiz; app: layout raiz), nunca na config do framework, senão `typecheck` e CI sem variáveis quebram. Variáveis públicas do app e do painel devem ser lidas pelo nome literal (o bundler só substitui assim).
-- Mobile: um perfil de build por ambiente, apontando para a API certa. O mecanismo (ex.: EAS) vem do Context7 na hora.
+- Mobile: um perfil de build por ambiente, apontando para a API certa. O mecanismo (ex.: EAS) vem do Context7 na hora. Se a hospedagem do app for "ainda não sei", não criar perfis de build nem `eas.json`: só uma linha em `docs/pendencias.md`; o `.env.example` do app basta.
 
 ## Local
 
@@ -63,7 +63,7 @@ Os demais ficam sempre. Confira que o JSON resultante parseia.
 
 ## CI
 
-- Pipeline com lint, typecheck, test e build, conforme a hospedagem respondida.
+- Pipeline com lint, typecheck, test e build das peças que têm build. CI não é deploy: é gerado mesmo com hospedagem "ainda não sei"; só os arquivos de deploy dependem do provedor.
 - Sintaxe e versões das actions/imagens vêm do Context7 na hora.
 - Mesma versão de Node que rodou a verificação local; variáveis exigidas pela validação de ambiente entram no job com valores falsos (nunca segredos).
 - O build do pipeline cobre as peças que têm build no repo (API e painel). O app é compilado no provedor do app.
