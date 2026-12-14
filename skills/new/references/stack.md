@@ -39,11 +39,11 @@ Os demais ficam sempre. Confira que o JSON resultante parseia.
 - `packages/shared` é consumido como `workspace:*`, com `exports` apontando `types` para o fonte e `default` para o build (`tsc`). O script raiz `test` constrói os pacotes antes de rodar os testes.
 - Biome para lint e format, Vitest para testes (ADR-003). Scripts raiz `lint`, `typecheck` e `test` rodam todas as peças; são os comandos de `{{CMD_LINT}}`, `{{CMD_TYPECHECK}}` e `{{CMD_TEST}}`.
 - `biome.json` único na raiz, com a versão pinada no `$schema`. Confira no Context7 e ajuste até `lint` ficar verde, sem apagar código:
-  - usar o `.gitignore` (`vcs`) e excluir `.claude`, `skills-lock.json`, SVG e saídas de build;
+  - usar o `.gitignore` (`vcs`) e excluir `.claude`, `skills-lock.json`, SVG, saídas de build e, se houver domínio, `docs/<domínio>` (documentação baixada, HTML/PDF de terceiros);
   - ligar o parser de diretivas do Tailwind se houver CSS com Tailwind;
   - `useImportType` desligada em `apps/api` (Nest injeta dependência por tipo; a regra quebra isso);
   - desligar `noReactNativeRawText` se o app usar componentes de texto próprios (falso positivo).
-- Rodar o formatador do Biome uma vez (`--write`) no código que os geradores criaram; só então rodar `lint`. Depois do `--write`, conferir que `app.controller.ts` (e qualquer classe injetada) não virou `import type`.
+- Rodar `biome check --write .` (formata e ordena imports) no código dos geradores; só então rodar `lint`. Depois, conferir que `app.controller.ts` (e qualquer classe injetada) não virou `import type`. Rodar de novo no fim da geração, depois de criados `CLAUDE.md` e `docs/` (o Biome formata os `.md`).
 - Se a API tiver Prisma: migrations novas em SQL escrito à mão; nunca `migrate dev` nem `reset` (ver agentes).
   - Iniciar com o `init` do Prisma (flag para não instalar agent skills), manter o nome de arquivo de config que ele gerar, apagar o `.env` e o `.gitignore` que ele cria (o `.env.example` é seu) e gerar o client com um script `postinstall`.
   - A pasta de saída do client entra no `.gitignore` da raiz e fica fora do Biome.
