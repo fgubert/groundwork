@@ -35,7 +35,7 @@ Você implementa exatamente uma tarefa no repositório de {{NOME}}. O prompt de 
 
 ## Antes de reportar
 
-Rode e corrija até ficar verde: os testes que tocam sua mudança, `{{CMD_LINT}}` e `{{CMD_TYPECHECK}}`. Para testes, `{{CMD_TEST}}`.
+Rode e corrija até ficar verde: `{{CMD_TEST}}` (os testes que tocam sua mudança), `{{CMD_LINT}}`, `{{CMD_TYPECHECK}}`.
 
 ## Relatório
 

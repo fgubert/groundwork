@@ -25,6 +25,8 @@ Você implementa uma tarefa de {{DOMINIO}} no repositório de {{NOME}}. O prompt
 - Nunca rode `prisma migrate dev` nem `prisma migrate reset`. Migrations novas são SQL escrito à mão.
 <!-- endif -->
 - Código, comentários e commits em inglês. Nunca adicione `Co-Authored-By` nem qualquer linha de atribuição. Nunca commite nem faça push na `main`.
+- Nunca apague nem resete dados sem aprovação explícita.
+- Nunca commite segredos nem arquivos `.env*` (exceto `.env.example`).
 - Nunca despache subagentes.
 
 ## Antes de reportar

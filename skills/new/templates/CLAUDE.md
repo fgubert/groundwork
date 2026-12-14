@@ -83,13 +83,13 @@ Busca/exploração: agente nativo `Explore`. Paralelo: várias cópias do mesmo 
   - lint: `{{CMD_LINT}}`
   - typecheck: `{{CMD_TYPECHECK}}`
   - testes: `{{CMD_TEST}}`
-- Rodar o lint antes de qualquer merge: o CI falha se o lint falhar.
+- Rodar o lint antes de qualquer merge.
 
 ## 5. Git
 
 - Uma branch por demanda; subagentes podem commitar por tarefa na branch.
 <!-- if:push-main -->
-- Push direto na `main` está **liberado** pelo time. Merge e push na `main` seguem o fluxo da seção 1 (passo 6). Force-push na `main` continua proibido sem aprovação.
+- Push direto na `main` está **liberado** pelo time. Antes dele, rodar `/securitymaxxing:ship-check`. Force-push na `main` continua proibido sem aprovação.
 <!-- endif -->
 <!-- if:no-push-main -->
 - **Nunca** merge, push ou force-push na `main` sem aprovação do usuário.
