@@ -25,7 +25,7 @@ Abra uma pasta vazia no Claude Code e rode `/groundwork:new`. Responda às pergu
 
 ## Checklist de versão
 
-Antes de cada versão, gere cada combinação numa pasta temporária vazia e confira install, lint, typecheck e test verdes e `grep -rE "\{\{|<!-- if:"` vazio no projeto:
+Antes de cada versão, gere cada combinação numa pasta temporária vazia e confira install, lint, typecheck e test verdes e a checagem de sobras do SKILL.md (seção 5, item 7) vazia:
 
 - **C1:** app + painel + API, 3 ambientes, hospedagem na API e no painel, EAS no app, push na main = sim, adhd = sim, sem domínio. O `CLAUDE.md` libera push na main.
 - **C2:** painel + API, 2 ambientes, hospedagem, push na main = não, adhd = não, com domínio. Nenhuma menção a `i-have-adhd` e `.claude/agents/<dominio>.md` existe.
