@@ -24,6 +24,7 @@ Os demais ficam sempre. Confira que o JSON resultante parseia.
 - O comando e as flags atuais vêm do Context7 na hora (`resolve-library-id` → `query-docs`). Não escrever de memória.
 - Gerar dentro do monorepo, em `apps/<peça>`, sem instalar dependências e sem git próprio (flags do `--help` de cada gerador), e ajustar o que ele cria para o workspace pnpm:
   - nome do pacote `@<nome-do-projeto>/<peça>`;
+  - Expo: definir `name`, `slug` e `scheme` do `app.json` a partir do nome do projeto (`slug` e `scheme` na forma minúscula-com-hífens de `{{NOME}}`); nunca deixar o `mobile` padrão do gerador;
   - remover `.git`, lockfile e `pnpm-workspace.yaml` do app, README, LICENSE e scripts de reset do template. O que o `pnpm-workspace.yaml` do gerador permitia ou negava em `allowBuilds` vai para o `pnpm-workspace.yaml` da raiz (o pnpm bloqueia scripts de build não listados);
   - remover `.claude/` e `.vscode/` do gerador (o Expo cria os dois dentro do app; a config do Claude Code é só a da raiz) e `CLAUDE.md` e `AGENTS.md` do gerador (conflitam com o `CLAUDE.md` do projeto) e desligar a instalação de agent skills que o gerador oferecer;
   - remover ESLint, oxlint e Prettier (config, dependências, scripts `lint` e `format`), porque o lint é do Biome; remover integrações de terceiros que o gerador liga por padrão (telemetria, observabilidade, deploy do fornecedor);
