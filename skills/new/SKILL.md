@@ -15,7 +15,7 @@ Ignorando `.git`, a pasta precisa estar vazia. Se não estiver, pare, liste o qu
 
 ## 2. Pré-requisitos
 
-Cheque com `command -v git node pnpm uv` (funciona no Git Bash e em macOS/Linux), um por vez. Confira também que o Node é um LTS atual (descubra qual é na hora, no Context7 ou em nodejs.org; não fixe número). Docker (`command -v docker`) só é exigido se o projeto tiver API com banco: cheque logo após a resposta 2 da seção 3. Se faltar algo, liste o que falta com o comando de instalação (resolvido no Context7 quando não for óbvio) e pare. `graphify` é opcional: só avise.
+Cheque com `command -v git node pnpm uv` (funciona no Git Bash e em macOS/Linux), um por vez. Confira também o Node: ele precisa ser um LTS suportado (ativo ou em manutenção; descubra quais são na hora, em nodejs.org ou no Context7; não fixe número). Se for LTS em manutenção, só avise e registre no ADR-001; se não for LTS ou estiver fora de suporte, trate como pré-requisito faltando. Docker (`command -v docker`) só é exigido se o projeto tiver API com banco: cheque logo após a resposta 2 da seção 3. Se faltar algo, liste o que falta com o comando de instalação (resolvido no Context7 quando não for óbvio) e pare. `graphify` é opcional: só avise.
 
 ## 3. Perguntas
 
@@ -50,7 +50,7 @@ Mostre as respostas e as condições resultantes. Só siga com confirmação exp
 5. **Domínio.** Baixe o que for possível da documentação oficial (`{{DOMINIO_URL}}`) para `docs/{{DOMINIO}}/`. O que não der para baixar vira linha em `docs/pendencias.md`.
 6. **Hospedagem "ainda não sei":** sem arquivos de deploy; adicione a linha correspondente em `docs/pendencias.md`.
 7. **Checagem de sobras**, que precisa sair vazia:
-   `grep -rE "\{\{|<!-- if:|<!-- endif" CLAUDE.md .claude docs --exclude-dir="{{DOMINIO}}"` (com o nome real do domínio; a documentação oficial baixada pode conter `{{` legitimamente)
+   `grep -rE "\{\{|<!-- if:|<!-- endif" CLAUDE.md .claude/agents .claude/settings.json docs --exclude-dir="{{DOMINIO}}"` (com o nome real do domínio; a documentação oficial baixada pode conter `{{` legitimamente; `.claude/skills` é de terceiros e fica de fora; não rode o grep no código das peças, onde `{{` é JSX válido)
 
 ## 6. Verificação
 
