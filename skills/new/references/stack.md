@@ -58,7 +58,7 @@ Os demais ficam sempre. Confira que o JSON resultante parseia.
 
 ## Local
 
-- `docker-compose` só com o que as peças escolhidas usam (ex.: Postgres se houver API com banco). Sem serviço "por garantia".
+- `docker-compose` só com o que as peças escolhidas usam (ex.: Postgres se houver API com banco). Sem serviço "por garantia". Portas publicadas só em `127.0.0.1` (ex.: `"127.0.0.1:5432:5432"`).
 - Imagens e versões consultadas no Context7, inclusive o caminho do volume de dados da imagem do banco (muda entre majors); validar o arquivo com o comando de validação do compose. Portas: perguntar se houver risco de conflito na máquina do dev.
 
 ## CI
