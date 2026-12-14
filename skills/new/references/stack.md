@@ -83,5 +83,5 @@ Os demais ficam sempre. Confira que o JSON resultante parseia.
 
 - Instalar sempre no escopo do **projeto** (nunca global, para não mexer na máquina do dev), como cópia e não symlink (symlink absoluto quebra em outro clone), para o Claude Code. O comando atual vem do Context7 na hora.
 - **web-design-guidelines** (se houver web): da fonte `vercel-labs/agent-skills`.
-- **graphify** (pacote PyPI `graphifyy`): se o CLI já existir na máquina, só instalar a skill no projeto; senão, instalar o CLI antes. Isso adiciona hooks ao `.claude/settings.json` (confira que as chaves do modelo continuam e que o JSON parseia), cria `.claude/CLAUDE.md` e deixa um `.claude/settings.json.graphify-bak`: apague o backup antes do commit.
+- **graphify** (pacote PyPI `graphifyy`): só a skill entra no projeto. Se o CLI já existir na máquina, instalar a skill no projeto; se não existir, **perguntar** ao usuário antes de instalar o CLI (nunca instalar global sem perguntar). Se ele recusar, pular a skill e adicionar uma linha em `docs/pendencias.md`. A instalação cria `.claude/CLAUDE.md` e deixa um `.claude/settings.json.graphify-bak`: apague o backup antes do commit.
 - Se houver web ou mobile, criar `docs/design-system/` com um `README.md` vazio; se o usuário deu o link do design system, o README só aponta para ele.
