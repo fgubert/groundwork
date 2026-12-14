@@ -107,7 +107,8 @@ Busca/exploração: agente nativo `Explore`. Paralelo: várias cópias do mesmo 
 ## 6. Ambientes e deploy
 
 - Ambientes: {{AMBIENTES}}.
-- Hospedagem: {{HOSPEDAGEM}}.
+- Hospedagem (peça: provedor):
+{{HOSPEDAGEM}}
 - Cada ambiente tem banco e segredos próprios. Segredos só via variáveis de ambiente do provedor; nunca no repositório (`.env*` está no `.gitignore`; `.env.example` pode ser versionado). Cada app valida as variáveis ao subir e falha se faltar alguma.
 - Config de provedor, Dockerfile, pipeline etc. só mediante plano aprovado, com a documentação atual do provedor conferida no Context7.
 
