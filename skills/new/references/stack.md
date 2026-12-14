@@ -64,6 +64,7 @@ Os demais ficam sempre. Confira que o JSON resultante parseia.
 ## CI
 
 - Pipeline com lint, typecheck, test e build das peças que têm build. CI não é deploy: é gerado mesmo com hospedagem "ainda não sei"; só os arquivos de deploy dependem do provedor.
+- Todo workflow gerado declara `permissions: contents: read` (menor privilégio).
 - Sintaxe e versões das actions/imagens vêm do Context7 na hora.
 - Mesma versão de Node que rodou a verificação local; variáveis exigidas pela validação de ambiente entram no job com valores falsos (nunca segredos).
 - O build do pipeline cobre as peças que têm build no repo (API e painel). O app é compilado no provedor do app.
