@@ -1,0 +1,70 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat >/dev/null || true; command -v uvx >/dev/null 2>&1 || exit 0; git rev-parse --git-dir >/dev/null 2>&1 && uvx code-review-graph status --repo \"$(git rev-parse --show-toplevel 2>/dev/null)\" || echo 'Not a git repo, skipping'",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat >/dev/null || true; command -v uvx >/dev/null 2>&1 || exit 0; git rev-parse --git-dir >/dev/null 2>&1 && uvx code-review-graph update --skip-flows --repo \"$(git rev-parse --show-toplevel 2>/dev/null)\" || true",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "ponytail@ponytail": true,
+    "securitymaxxing@securitymaxxing": true,
+    "groundwork@groundwork": true,
+    "taste-skill@taste-skill": true,
+    "expo@claude-plugins-official": true,
+    "i-have-adhd@i-have-adhd": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "taste-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/taste-skill"
+      }
+    },
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
+      }
+    },
+    "securitymaxxing": {
+      "source": {
+        "source": "github",
+        "repo": "kenjichristopherv-del/securitymaxxing"
+      }
+    },
+    "groundwork": {
+      "source": {
+        "source": "github",
+        "repo": "fgubert/groundwork"
+      }
+    }
+  }
+}

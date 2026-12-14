@@ -1,0 +1,34 @@
+# --- Secrets / env (never commit them) ---
+.env
+.env.*
+!.env.example
+
+# --- Claude Code: local-only files ---
+.claude/settings.local.json
+CLAUDE.local.md
+.worktrees/
+.securitymaxxing/
+
+# --- Knowledge graphs (regenerable) ---
+graphify-out/
+.code-review-graph/
+
+# --- taste-skill runtime working files ---
+.taste-skill/
+
+# --- Logs / OS / editor ---
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+
+# --- Dependencies ---
+node_modules/
+
+# --- Build output / generated ---
+dist/
+.next/
+.expo/
+next-env.d.ts
+*.tsbuildinfo

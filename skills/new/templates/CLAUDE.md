@@ -58,7 +58,7 @@ Busca/exploração: agente nativo `Explore`. Paralelo: várias cópias do mesmo 
 - **ponytail** — modo padrão para escrever código: a solução mais simples que funciona; stdlib/nativo/dependência já instalada antes de código novo; sem abstração não pedida. Segurança, validação na borda, perda de dados e acessibilidade nunca são cortadas.
 <!-- if:web -->
 - **taste-skill** (`taste-skill:design-taste-frontend`) — obrigatório para qualquer trabalho de UI/frontend web (direção de design + checagem em 1440/768/390px). Decisões de design (direção, paleta, referências) são perguntadas ao usuário.
-- **web-design-guidelines** (Vercel Web Interface Guidelines, skill instalada em `.agents/skills/web-design-guidelines`) — obrigatória junto do taste-skill em todo trabalho de UI web: revisar os arquivos de tela alterados contra as regras (acessibilidade, foco, formulários, navegação, layout) antes de entregar.
+- **web-design-guidelines** (Vercel Web Interface Guidelines, skill instalada) — obrigatória junto do taste-skill em todo trabalho de UI web: revisar os arquivos de tela alterados contra as regras (acessibilidade, foco, formulários, navegação, layout) antes de entregar.
 - **Design system** — fonte em `docs/design-system/`. Componente novo entra lá.
 <!-- endif -->
 <!-- if:mobile -->
