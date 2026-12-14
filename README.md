@@ -32,3 +32,7 @@ Antes de cada versão, gere cada combinação numa pasta temporária vazia e con
 - **C3:** app + API, 3 ambientes, hospedagem "ainda não sei", push na main = não, adhd = sim, sem domínio. Nenhum arquivo de deploy e `docs/pendencias.md` traz a linha de hospedagem.
 
 Também: pasta com 1 arquivo (a skill para e pergunta) e `PATH` sem `uv` (a skill lista o `uv` e para).
+
+## Riscos conhecidos
+
+Plugins e MCP (`uvx code-review-graph`, marketplaces de terceiros) são baixados sem versão pinada, direto das fontes, por design: atualizações chegam a todo o time. Revise os changelogs ao atualizar.
