@@ -23,7 +23,7 @@ Uma rodada, com uma opção recomendada e o porquê em cada. Pode usar AskUserQu
 
 1. Nome e descrição do produto (vira `{{NOME}}`, `{{DESCRICAO}}` e o briefing).
 2. Peças: app mobile (`mobile`), painel (`web`), API (`api`). Se houver API: usa Prisma (`prisma`)?
-3. Domínio regulado com documentação oficial? Se sim: nome (`{{DOMINIO}}`) e URL da documentação (`{{DOMINIO_URL}}`).
+3. Domínio regulado com documentação oficial? Se sim: nome legível, um slug curto em minúsculas com hífens, sem espaços nem acentos (`{{DOMINIO}}`: usado no nome do agente, do arquivo do agente e da pasta `docs/`) e URL da documentação (`{{DOMINIO_URL}}`).
 4. Ambientes (2 ou 3) e hospedagem de cada peça. "Ainda não sei" é resposta válida.
 5. Push direto na `main` liberado? (`push-main` ou `no-push-main`)
 6. i-have-adhd ligado? Recomendado: sim (`adhd`).
