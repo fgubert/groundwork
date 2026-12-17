@@ -1,6 +1,6 @@
 ---
 name: new
-description: Cria um projeto novo com a arquitetura padrão do time (app Expo, painel Next.js, API Nest com Prisma, monorepo pnpm, CLAUDE.md, agentes, ADRs). Usar ao pedir "novo projeto", "iniciar projeto", "scaffold" ou "groundwork".
+description: Cria um projeto novo com a arquitetura padrão do time (app Expo, painel Next.js, API Nest com Prisma, monorepo pnpm, CLAUDE.md, agentes, ADRs). Usar ao pedir "novo projeto", "iniciar projeto", "scaffold" ou "groundwork" numa pasta vazia. Para projeto existente, usar groundwork:adopt.
 ---
 
 # groundwork:new
@@ -11,7 +11,7 @@ Caminhos abaixo são relativos à pasta desta skill: `templates/` e `references/
 
 ## 1. Pasta
 
-Ignorando `.git`, a pasta precisa estar vazia. Se não estiver, pare, liste o que há nela e pergunte o que fazer. Nunca apague nada.
+Ignorando `.git`, a pasta precisa estar vazia. Se não estiver, pare, liste o que há nela e pergunte o que fazer (se for um projeto existente, indique `/groundwork:adopt`). Nunca apague nada.
 
 ## 2. Pré-requisitos
 
