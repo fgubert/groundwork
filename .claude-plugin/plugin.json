@@ -1,5 +1,5 @@
 {
   "name": "groundwork",
   "version": "0.2.0",
-  "description": "Cria projetos novos com a arquitetura padrão do time (new) ou aplica o fluxo do time a projetos existentes (adopt)."
+  "description": "Comece qualquer projeto com o Claude Code trabalhando do jeito certo: plano antes de código, subagentes por modelo, segurança e memória do projeto. Gera a stack inteira (new) ou aplica o fluxo a um projeto existente (adopt)."
 }

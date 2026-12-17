@@ -1,6 +1,6 @@
 ---
 name: new
-description: Cria um projeto novo com a arquitetura padrão do time (app Expo, painel Next.js, API Nest com Prisma, monorepo pnpm, CLAUDE.md, agentes, ADRs). Usar ao pedir "novo projeto", "iniciar projeto", "scaffold" ou "groundwork" numa pasta vazia. Para projeto existente, usar groundwork:adopt.
+description: Cria um projeto novo com a arquitetura padrão do groundwork (app Expo, painel Next.js, API Nest com Prisma, monorepo pnpm, CLAUDE.md, agentes, ADRs). Usar ao pedir "novo projeto", "iniciar projeto", "scaffold" ou "groundwork" numa pasta vazia. Para projeto existente, usar groundwork:adopt.
 ---
 
 # groundwork:new

@@ -1,15 +1,15 @@
 ---
 name: adopt
-description: Aplica o fluxo de trabalho do time (CLAUDE.md, agentes, settings, ADRs, pendências) a um projeto que já existe, sem mexer no código nem na stack. Usar ao pedir "adotar groundwork", "projeto existente", "aplicar o padrão neste projeto". Para pasta vazia, usar groundwork:new.
+description: Aplica o fluxo de trabalho do groundwork (CLAUDE.md, agentes, settings, ADRs, pendências) a um projeto que já existe, sem mexer no código nem na stack. Usar ao pedir "adotar groundwork", "projeto existente", "aplicar o padrão neste projeto". Para pasta vazia, usar groundwork:new.
 ---
 
 # groundwork:adopt
 
-Aplica a camada do Claude Code do time a um projeto existente, na pasta atual. Siga os passos em ordem, em pt-BR. Código, identificadores e commits em inglês. Não assuma nada: o que não foi respondido, pergunte.
+Aplica a camada do Claude Code do groundwork a um projeto existente, na pasta atual. Siga os passos em ordem, em pt-BR. Código, identificadores e commits em inglês. Não assuma nada: o que não foi respondido, pergunte.
 
 Os modelos são os mesmos da skill `new`: caminhos abaixo são relativos à pasta desta skill, em `../new/templates/` e `../new/references/`. A `../new/references/stack.md` só é seguida nas seções citadas aqui; nunca copiada nem preenchida.
 
-**Regra de ouro:** esta skill não altera código, dependências, scripts, versões, CI nem deploy do projeto. O que estiver fora do padrão do time vira linha em `docs/pendencias.md`, não mudança. Nunca apague nem sobrescreva arquivo existente sem confirmação.
+**Regra de ouro:** esta skill não altera código, dependências, scripts, versões, CI nem deploy do projeto. O que estiver fora do padrão do groundwork vira linha em `docs/pendencias.md`, não mudança. Nunca apague nem sobrescreva arquivo existente sem confirmação.
 
 ## 1. Pasta
 
@@ -30,7 +30,7 @@ Leia o projeto antes de perguntar qualquer coisa e monte um retrato:
 3. **Pastas de código** (ex.: `src/`, `app/`, `apps/`, `packages/`), para o `docs/atalhos-tecnicos.md`.
 4. **Ambientes e hospedagem**, pelo que houver: arquivos de config de provedor, workflows de CI/deploy, `.env.example`, `eas.json`, `docker-compose`.
 5. **Material existente do Claude e de docs:** `CLAUDE.md`, `AGENTS.md`, `.claude/` (settings, agents, skills), `docs/`, `.gitignore`, `README.md`.
-6. **Desvios do padrão do time** (anote, não corrija): sem lint, typecheck ou testes; sem CI; segredos ou `.env*` rastreados pelo git (`git ls-files | grep -E '(^|/)\.env'`, exceto `.env.example`); portas do `docker-compose` fora de `127.0.0.1`; workflows sem `permissions` de menor privilégio.
+6. **Desvios do padrão do groundwork** (anote, não corrija): sem lint, typecheck ou testes; sem CI; segredos ou `.env*` rastreados pelo git (`git ls-files | grep -E '(^|/)\.env'`, exceto `.env.example`); portas do `docker-compose` fora de `127.0.0.1`; workflows sem `permissions` de menor privilégio.
 
 ## 4. Perguntas
 
@@ -71,7 +71,7 @@ Crie a branch `chore/groundwork-adopt` a partir da branch atual e trabalhe nela.
    - `../new/templates/docs/{briefing,pendencias,atalhos-tecnicos}.md` → `docs/`
    - `../new/references/mobile-ui-checklist.md` → `docs/mobile-ui-checklist.md` (só com mobile)
    - crie `docs/superpowers/specs/.gitkeep` e `docs/superpowers/plans/.gitkeep`.
-2. **`docs/decisoes.md`:** use o cabeçalho e o formato de `../new/templates/docs/decisoes.md`, mas **sem** os ADR-001 a 004 do modelo (são da stack padrão, que este projeto não adotou). No lugar, um único `## ADR-001: adoção do groundwork`, com: contexto (projeto existente e a stack encontrada), decisão (manter a stack e adotar o fluxo do time; comandos de lint, typecheck e test; ambientes e hospedagem) e alternativas (migrar para a stack padrão: descartado, fora do escopo da adoção). Se já houver ADRs, acrescente este com o próximo número em vez de criar o arquivo.
+2. **`docs/decisoes.md`:** use o cabeçalho e o formato de `../new/templates/docs/decisoes.md`, mas **sem** os ADR-001 a 004 do modelo (são da stack padrão, que este projeto não adotou). No lugar, um único `## ADR-001: adoção do groundwork`, com: contexto (projeto existente e a stack encontrada), decisão (manter a stack e adotar o fluxo do groundwork; comandos de lint, typecheck e test; ambientes e hospedagem) e alternativas (migrar para a stack padrão: descartado, fora do escopo da adoção). Se já houver ADRs, acrescente este com o próximo número em vez de criar o arquivo.
 3. **Lacunas.** Preencha as mesmas `{{...}}` da `new` (seção 5, item 2), exceto os ADRs, que seguem o item anterior. Comando inexistente vira `não há (ver docs/pendencias.md)`. Em `docs/atalhos-tecnicos.md`, troque `` `apps/` e `packages/` `` pelas pastas de código levantadas.
 4. **Condições.** Resolva `<!-- if:X -->` … `<!-- endif -->` como na `new` (seção 5, item 3).
 5. **Domínio.** Igual à `new` (seção 5, item 5).
