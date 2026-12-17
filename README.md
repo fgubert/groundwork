@@ -1,6 +1,6 @@
 # groundwork
 
-**Comece qualquer projeto com o Claude Code já trabalhando do jeito certo.**
+**Um jeito fácil para começar qualquer projeto de desenvolvimento com o Claude Code.**
 
 O groundwork é um plugin do Claude Code que monta, em minutos, a base que normalmente leva semanas de ajuste: um `CLAUDE.md` com regras claras, subagentes especializados por modelo, segurança em cada passo e uma memória do projeto versionada no próprio repositório. Funciona em projeto novo, gerando a stack inteira, ou em projeto que já existe, sem tocar no seu código.
 
