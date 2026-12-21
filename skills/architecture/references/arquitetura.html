@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITULO}}</title>
+<style>
+  /* Modelo do groundwork:architecture. Página única e autocontida: sem fonte, script ou CSS externo. */
+  :root {
+    --ink: #1F2933;
+    --ink-2: #52606D;
+    --page: #F5F7FA;
+    --surface: #FFFFFF;
+    --line: #D9E2EC;
+    --track: #EEF2F6;
+    --accent: #2F5BD3;
+    --good: #18794E;
+    --bad: #B42318;
+    --warn: #9A6700;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #E4E7EB;
+      --ink-2: #A3ACB9;
+      --page: #12161C;
+      --surface: #1A2029;
+      --line: #2E3744;
+      --track: #222A35;
+      --accent: #7EA2FF;
+      --good: #4CC38A;
+      --bad: #FF7A6B;
+      --warn: #E5B454;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--page); }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9375rem; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+  header { border-bottom: 1px solid var(--line); background: var(--surface); padding: 36px 0 28px; }
+  .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  h1 { font-size: 1.75rem; font-weight: 650; line-height: 1.25; margin: 0 0 10px; text-wrap: balance; }
+  header p { margin: 0; max-width: 70ch; color: var(--ink-2); }
+  .src { margin-top: 14px; font-size: 0.8125rem; color: var(--ink-2); }
+  nav { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8125rem; }
+  nav a { color: var(--accent); text-decoration: none; }
+  nav a:hover, nav a:focus-visible { text-decoration: underline; }
+  main { padding: 8px 0 64px; }
+  section { margin-top: 48px; scroll-margin-top: 16px; }
+  h2 { font-size: 1.25rem; font-weight: 650; margin: 0 0 6px; text-wrap: balance; }
+  .lead { margin: 0 0 18px; max-width: 72ch; color: var(--ink-2); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8125rem; background: var(--track); padding: 1px 5px; border-radius: 4px; }
+
+  /* Diagrama */
+  figure { margin: 0; }
+  .fig { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; padding: 12px; overflow-x: auto; }
+  .fig svg { display: block; width: 100%; min-width: 880px; height: auto; }
+  figcaption { margin-top: 10px; font-size: 0.8125rem; color: var(--ink-2); max-width: 84ch; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+  .t { font-size: 13px; font-weight: 600; }
+  .s { font-size: 11.5px; fill: var(--ink-2); }
+  .cap { font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; fill: var(--ink-2); }
+  .band { fill: var(--track); stroke: var(--line); stroke-width: 1.5; }
+  .box rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .box.key rect { stroke: var(--accent); stroke-width: 2; }
+  .box.bad rect { stroke: var(--bad); stroke-width: 2; }
+  .ln { fill: none; stroke: var(--ink-2); stroke-width: 1.6; }
+  .ln-d { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .arrow { fill: var(--ink-2); }
+
+  /* Tabelas e listas */
+  .tbl { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 0.875rem; }
+  th { text-align: left; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); background: var(--track); padding: 10px 14px; }
+  td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 550; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; padding: 1px 8px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+  .tag.ok { color: var(--good); } .tag.parcial { color: var(--warn); } .tag.pendente { color: var(--bad); }
+  ul.plain, ol.steps { margin: 0; padding-left: 1.3em; max-width: 80ch; }
+  ul.plain li, ol.steps li { margin-bottom: 8px; }
+  .fonte { color: var(--ink-2); font-size: 0.8125rem; }
+  .note { padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--warn); background: var(--surface); border-radius: 6px; font-size: 0.875rem; max-width: 84ch; }
+  footer { border-top: 1px solid var(--line); padding: 20px 0 40px; font-size: 0.8125rem; color: var(--ink-2); }
+
+  @media (max-width: 520px) { h1 { font-size: 1.4rem; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  @media print {
+    :root { color-scheme: light; }
+    header, .fig, .tbl, .note { break-inside: avoid; }
+    nav { display: none; }
+    .fig svg { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Arquitetura · {{NOME}}</p>
+    <h1>{{TITULO}}</h1>
+    <p>{{SUBTITULO}}</p>
+    <p class="src">Gerado em {{DATA}} a partir de {{FONTES}}.</p>
+    <nav aria-label="Seções">
+      <a href="#camadas">Camadas</a>
+      <a href="#pecas">Peças</a>
+      <a href="#autorizacao">Autorização</a>
+      <a href="#restricoes">Restrições</a>
+      <a href="#ordem">Ordem de construção</a>
+      <a href="#decisoes">Decisões e dívidas</a>
+      <a href="#nao-verificado">Não verificado</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="camadas" aria-labelledby="h-camadas">
+    <h2 id="h-camadas">1. Camadas</h2>
+    <p class="lead">Como uma requisição atravessa o sistema, de quem usa até os dados. Linha cheia é chamada direta; tracejada é assíncrona ou opcional.</p>
+    <figure>
+      <div class="fig">
+        <svg viewBox="0 0 {{SVG_LARGURA}} {{SVG_ALTURA}}" role="img" aria-labelledby="svg-titulo">
+          <title id="svg-titulo">Diagrama de camadas de {{NOME}}</title>
+          <defs>
+            <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="arrow" d="M0,0 L10,5 L0,10 z"/>
+            </marker>
+          </defs>
+          <!-- repeat:camada -->
+          <rect class="band" x="16" y="{{CAMADA_Y}}" width="{{CAMADA_LARGURA}}" height="92" rx="8"/>
+          <text class="cap" x="32" y="{{CAMADA_ROTULO_Y}}">{{CAMADA_NOME}}</text>
+          <!-- repeat:peca_no_diagrama -->
+          <g class="box {{PECA_CLASSE}}">
+            <rect x="{{PECA_X}}" y="{{PECA_Y}}" width="180" height="56" rx="6"/>
+            <text class="t" x="{{PECA_TEXTO_X}}" y="{{PECA_TITULO_Y}}">{{PECA_NOME}}</text>
+            <text class="s" x="{{PECA_TEXTO_X}}" y="{{PECA_SUB_Y}}">{{PECA_TECNOLOGIA}}</text>
+          </g>
+          <!-- endrepeat -->
+          <!-- endrepeat -->
+          <!-- repeat:ligacao -->
+          <path class="{{LIGACAO_CLASSE}}" d="{{LIGACAO_CAMINHO}}" marker-end="url(#seta)"/>
+          <!-- endrepeat -->
+        </svg>
+      </div>
+      <figcaption>{{LEGENDA_CAMADAS}}</figcaption>
+    </figure>
+  </section>
+
+  <section id="pecas" aria-labelledby="h-pecas">
+    <h2 id="h-pecas">2. Peças</h2>
+    <p class="lead">Cada peça do sistema, a tecnologia escolhida e o motivo.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">Peça</th><th scope="col">Tecnologia</th><th scope="col">Por quê</th><th scope="col">Fonte</th></tr></thead>
+        <tbody>
+          <!-- repeat:peca -->
+          <tr><td>{{PECA_NOME}}</td><td>{{PECA_TECNOLOGIA}}</td><td>{{PECA_MOTIVO}}</td><td class="fonte">{{PECA_FONTE}}</td></tr>
+          <!-- endrepeat -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="autorizacao" aria-labelledby="h-autorizacao">
+    <h2 id="h-autorizacao">3. Onde a autorização mora</h2>
+    <p class="lead">Em que ponto de cada camada a permissão é checada, e o que ainda não é.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">Camada</th><th scope="col">O que é checado</th><th scope="col">Onde</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <!-- repeat:autorizacao -->
+          <tr><td>{{AUT_CAMADA}}</td><td>{{AUT_CHECAGEM}}</td><td class="fonte">{{AUT_ONDE}}</td><td><span class="tag {{AUT_STATUS_CLASSE}}">{{AUT_STATUS}}</span></td></tr>
+          <!-- endrepeat -->
+        </tbody>
+      </table>
+    </div>
+    <!-- if:interno -->
+    <p class="note">Detalhe dos pontos pendentes, só para a equipe: {{AUT_DETALHE_INTERNO}}</p>
+    <!-- endif -->
+  </section>
+
+  <section id="restricoes" aria-labelledby="h-restricoes">
+    <h2 id="h-restricoes">4. Restrições</h2>
+    <p class="lead">Regras de negócio, limites e requisitos que a arquitetura precisa respeitar.</p>
+    <ul class="plain">
+      <!-- repeat:restricao -->
+      <li>{{RESTRICAO}} <span class="fonte">({{RESTRICAO_FONTE}})</span></li>
+      <!-- endrepeat -->
+    </ul>
+  </section>
+
+  <section id="ordem" aria-labelledby="h-ordem">
+    <h2 id="h-ordem">5. Ordem de construção</h2>
+    <p class="lead">As próximas entregas na ordem de <code>docs/pendencias.md</code>, com o que cada uma destrava.</p>
+    <ol class="steps">
+      <!-- repeat:fase -->
+      <li><strong>{{FASE_NOME}}.</strong> {{FASE_DESCRICAO}}</li>
+      <!-- endrepeat -->
+    </ol>
+  </section>
+
+  <section id="decisoes" aria-labelledby="h-decisoes">
+    <h2 id="h-decisoes">6. Decisões e dívidas aceitas</h2>
+    <p class="lead">As decisões registradas em <code>docs/decisoes.md</code> e os atalhos assumidos de propósito em <code>docs/atalhos-tecnicos.md</code>.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">ADR</th><th scope="col">Decisão</th><th scope="col">Alternativa descartada</th></tr></thead>
+        <tbody>
+          <!-- repeat:adr -->
+          <tr><td>{{ADR_NUMERO}}</td><td>{{ADR_DECISAO}}</td><td>{{ADR_ALTERNATIVA}}</td></tr>
+          <!-- endrepeat -->
+        </tbody>
+      </table>
+    </div>
+    <div class="tbl" style="margin-top: 20px;">
+      <table>
+        <thead><tr><th scope="col">Atalho</th><th scope="col">Limite</th><th scope="col">Quando melhorar</th></tr></thead>
+        <tbody>
+          <!-- repeat:atalho -->
+          <tr><td>{{ATALHO_ONDE}}</td><td>{{ATALHO_LIMITE}}</td><td>{{ATALHO_QUANDO}}</td></tr>
+          <!-- endrepeat -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="nao-verificado" aria-labelledby="h-nao-verificado">
+    <h2 id="h-nao-verificado">7. O que não foi verificado</h2>
+    <p class="lead">O que esta página não confirmou no código ou na documentação. Trate como hipótese até alguém conferir.</p>
+    <ul class="plain">
+      <!-- repeat:nao_verificado -->
+      <li>{{NAO_VERIFICADO}}</li>
+      <!-- endrepeat -->
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Gerado pelo groundwork:architecture. Regenere com <code>/groundwork:architecture</code> quando um ADR novo entrar em <code>docs/decisoes.md</code>.</div>
+</footer>
+</body>
+</html>
