@@ -1,5 +1,5 @@
 {
   "name": "groundwork",
-  "version": "0.2.0",
-  "description": "Comece qualquer projeto com o Claude Code trabalhando do jeito certo: plano antes de código, subagentes por modelo, segurança e memória do projeto. Gera a stack inteira (new) ou aplica o fluxo a um projeto existente (adopt)."
+  "version": "0.3.0",
+  "description": "Comece qualquer projeto com o Claude Code trabalhando do jeito certo: plano antes de código, subagentes por modelo, segurança e memória do projeto. Gera a stack inteira (new), aplica o fluxo a um projeto existente (adopt) e documenta a arquitetura numa página visual (architecture)."
 }
