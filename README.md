@@ -14,12 +14,13 @@ O groundwork é um plugin do Claude Code que monta, em minutos, a base que norma
 - **Explora antes de mudar.** Um grafo do código (code-review-graph) mostra quem chama o quê e o impacto de cada mudança antes de ela acontecer.
 - **Só o necessário.** Sem abstração que ninguém pediu e com testes onde há lógica de verdade.
 
-## Dois comandos
+## Três comandos
 
 | Comando | Quando | O que faz |
 |---|---|---|
 | `/groundwork:new` | Projeto do zero, numa pasta vazia | Gera a stack inteira e o fluxo de trabalho, verifica tudo e faz o commit inicial. |
 | `/groundwork:adopt` | Projeto que já existe, em qualquer stack | Aplica só o fluxo de trabalho, sem alterar código, dependências, CI nem deploy. |
+| `/groundwork:architecture` | Projeto que já usa o groundwork | Gera `docs/arquitetura.html`, uma página visual e autocontida com a arquitetura e o porquê de cada escolha. |
 
 ### `/groundwork:new`: projeto novo, pronto para produção
 
@@ -44,6 +45,16 @@ Com a árvore git limpa, rode o comando na raiz do repositório. A skill:
 
 O que estiver fora do padrão, como falta de testes, falta de CI ou um `.env` no git, vira uma lista de pendências, não uma mudança surpresa.
 
+### `/groundwork:architecture`: a arquitetura numa página
+
+Rode na raiz de um projeto criado com `new` ou adotado com `adopt`. A skill lê o que o groundwork já mantém (`docs/briefing.md`, `docs/decisoes.md`, `docs/pendencias.md`, `docs/atalhos-tecnicos.md`, o `CLAUDE.md`) e o grafo do code-review-graph, confirma no código e gera `docs/arquitetura.html` com:
+
+- camadas num diagrama, peças com tecnologia e motivo, e onde a autorização é checada;
+- restrições, ordem de construção, decisões (ADRs) e dívidas aceitas;
+- uma seção do que não foi verificado, porque a página só afirma o que tem fonte.
+
+Antes de gerar, a skill pergunta para quem é a página. Para gente de fora, falhas de segurança abertas aparecem só como pendentes, sem detalhe. A página abre offline, sem nenhum recurso externo.
+
 ## Instalação
 
 ```
@@ -55,6 +66,7 @@ O que estiver fora do padrão, como falta de testes, falta de CI ou um `.env` no
 
 - **`/groundwork:new`:** `git`, `node` (LTS atual), `pnpm`, `uv` e, se o projeto tiver API com banco, `docker`.
 - **`/groundwork:adopt`:** `git` e `uv`.
+- **`/groundwork:architecture`:** `git` e, de preferência, `uv` (sem ele, a skill lê o código direto e avisa).
 
 O `uv` roda o code-review-graph via `uvx`. As skills conferem tudo antes de começar e listam o que falta.
 
@@ -101,6 +113,12 @@ Para o `adopt`, use cópias de repositórios existentes:
 - **A1:** projeto Next.js com `CLAUDE.md` próprio, `.claude/settings.json` com hook próprio e `.gitignore`. As regras antigas vão para a seção 7 do `CLAUDE.md`, o hook antigo continua no settings, nenhuma linha do `.gitignore` some e nenhum arquivo de código muda (`git diff --stat main` só mostra `CLAUDE.md`, `.claude/`, `docs/` e `.gitignore`).
 - **A2:** projeto sem testes nem CI e com um `.env` rastreado. O `CLAUDE.md` traz `não há` no comando de teste, `docs/pendencias.md` lista testes, CI e o `.env`, e o relatório alerta para trocar os segredos.
 - **A3:** árvore suja (a skill para e pede commit) e pasta vazia (a skill indica o `new`).
+
+Para o `architecture`, use um projeto gerado em C1 ou adotado em A1:
+
+- **H1:** público interno. `docs/arquitetura.html` abre offline, as duas checagens do SKILL.md (seção 6, item 8) saem vazias e cada afirmação cita uma fonte.
+- **H2:** público externo. O bloco de detalhe da autorização não aparece e pontos pendentes só mostram o status.
+- **H3:** pasta sem `docs/decisoes.md` (a skill para e indica `new` ou `adopt`).
 
 ## Licença
 
